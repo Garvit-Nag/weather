@@ -4,7 +4,17 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>weather</title>
+    <meta name="description" content="Real-time weather data from multiple sources with smart freshness fallback. Current conditions, forecasts, and air quality." />
+    <title>Weather — Multi-Source Dashboard</title>
+    <script>
+      // Prevent theme flicker: apply dark class before React mounts
+      (function() {
+        var t = localStorage.getItem('weather-theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
