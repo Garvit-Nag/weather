@@ -19,7 +19,7 @@ export function Forecast({ data }: ForecastProps) {
               {data.hourly.map((item, i) => (
                 <div
                   key={item.dt}
-                  className={`flex flex-col items-center gap-1.5 px-4 sm:px-5 py-3.5 min-w-[72px] sm:min-w-[80px] flex-shrink-0 transition-colors hover:bg-accent/50 ${
+                  className={`flex flex-col items-center gap-1.5 px-4 sm:px-5 py-3.5 min-w-[72px] sm:min-w-[80px] flex-1 flex-shrink-0 transition-colors hover:bg-accent/50 ${
                     i > 0 ? 'border-l border-border' : ''
                   }`}
                 >

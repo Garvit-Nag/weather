@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { fetchWeatherWithFallback, searchCities, reverseGeocode } from '@/src/api/weather-api';
 import { STALE_TIME_MS, REFETCH_INTERVAL_MS } from '@/src/lib/weather-constants';
 import type { WeatherApiResponse, GeocodingResult } from '@/src/types/weather-types';
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useWeatherStore } from '@/src/store/weatherStore';
 
 /* ── Weather data hook ── */
@@ -74,14 +74,16 @@ export function useGeolocation() {
     );
   };
 
-  // Auto-request location on first call (not in an effect)
-  if (!hasRequested.current) {
-    hasRequested.current = true;
-    // Use queueMicrotask to avoid calling setState synchronously during render
-    queueMicrotask(() => {
-      requestLocation();
-    });
-  }
+  // Auto-request location on first call
+  useEffect(() => {
+    if (!hasRequested.current) {
+      hasRequested.current = true;
+      queueMicrotask(() => {
+        requestLocation();
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return { loading, error, requestLocation };
 }
