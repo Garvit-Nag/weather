@@ -1,25 +1,25 @@
 import type { ReactNode } from 'react';
-import type { StandardWeather, StandardForecast, StandardAirQuality } from './weather-types';
+import type { StandardWeatherType, StandardForecastType, StandardAirQualityType } from './weather-types';
 
-export interface DetailItemProps {
+export interface DetailItemPropsType {
   icon: ReactNode;
   label: string;
   value: string;
 }
 
-export interface CurrentWeatherProps {
-  data: StandardWeather;
+export interface CurrentWeatherPropsType {
+  data: StandardWeatherType;
 }
 
-export interface ForecastProps {
-  data: StandardForecast;
+export interface ForecastPropsType {
+  data: StandardForecastType;
 }
 
-export interface AirPollutionProps {
-  data: StandardAirQuality;
+export interface AirPollutionPropsType {
+  data: StandardAirQualityType;
 }
 
-export interface WeatherDashboardProps {
+export interface WeatherDashboardPropsType {
   lat: number;
   lon: number;
 }

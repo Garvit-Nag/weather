@@ -2,13 +2,13 @@ import {
   Droplets, Wind, Eye, Gauge, Sunrise, Sunset,
   Thermometer, CloudRain, Navigation, Sun,
 } from 'lucide-react';
-import { useWeatherStore } from '@/src/store/weatherStore';
+import { useWeatherStore } from '@/src/store/weather-store';
 import { formatTemp, formatWind, formatVisibility, formatPressure, formatTime, getRelativeTime, formatWindDirection, capitalize } from '@/src/lib/weather-formatters';
 import { getWeatherIconUrl } from '@/src/lib/weather-constants';
 import { DetailItem } from './DetailItem';
-import type { CurrentWeatherProps } from '@/src/types/component-types';
+import type { CurrentWeatherPropsType } from '@/src/types/component-types';
 
-export function CurrentWeather({ data }: CurrentWeatherProps) {
+export function CurrentWeather({ data }: CurrentWeatherPropsType) {
   const { unit, city } = useWeatherStore();
 
   return (

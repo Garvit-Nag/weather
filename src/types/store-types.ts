@@ -1,27 +1,27 @@
-export type Theme = 'light' | 'dark';
-export type Unit = 'metric' | 'imperial';
+export type ThemeType = 'light' | 'dark';
+export type UnitType = 'metric' | 'imperial';
 
-export interface Coords {
+export interface CoordsType {
   lat: number;
   lon: number;
 }
 
-export interface WeatherStoreState {
-  theme: Theme;
-  unit: Unit;
-  coords: Coords | null;
+export interface WeatherStoreStateType {
+  theme: ThemeType;
+  unit: UnitType;
+  coords: CoordsType | null;
   city: string;
-  locationDenied: boolean;
+  isLocationDenied: boolean;
 }
 
-export interface WeatherStoreActions {
-  setTheme: (theme: Theme) => void;
+export interface WeatherStoreActionsType {
+  setTheme: (theme: ThemeType) => void;
   toggleTheme: () => void;
-  setUnit: (unit: Unit) => void;
+  setUnit: (unit: UnitType) => void;
   toggleUnit: () => void;
-  setCoords: (coords: Coords | null) => void;
+  setCoords: (coords: CoordsType | null) => void;
   setCity: (city: string) => void;
-  setLocationDenied: (denied: boolean) => void;
+  setIsLocationDenied: (isDenied: boolean) => void;
 }
 
-export type WeatherStore = WeatherStoreState & WeatherStoreActions;
+export type WeatherStoreType = WeatherStoreStateType & WeatherStoreActionsType;

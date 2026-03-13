@@ -1,4 +1,4 @@
-import { useWeatherStore } from '@/src/store/weatherStore';
+import { useWeatherStore } from '@/src/store/weather-store';
 
 export function UnitToggle() {
   const { unit, setUnit } = useWeatherStore();

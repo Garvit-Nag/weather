@@ -1,9 +1,9 @@
-import { useWeatherStore } from '@/src/store/weatherStore';
+import { useWeatherStore } from '@/src/store/weather-store';
 import { formatTemp, formatHour, formatDay, capitalize } from '@/src/lib/weather-formatters';
 import { getWeatherIconUrl } from '@/src/lib/weather-constants';
-import type { ForecastProps } from '@/src/types/component-types';
+import type { ForecastPropsType } from '@/src/types/component-types';
 
-export function Forecast({ data }: ForecastProps) {
+export function Forecast({ data }: ForecastPropsType) {
   const { unit } = useWeatherStore();
 
   return (

@@ -1,8 +1,9 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useTransition } from 'react';
 import { Search, MapPin } from 'lucide-react';
 import { Input } from '@/src/components/ui/input';
 import { useCitySearch } from '@/src/hooks/useWeather';
-import { useWeatherStore } from '@/src/store/weatherStore';
+import type { GeocodingResultType } from '@/src/types/weather-types';
+import { useWeatherStore } from '@/src/store/weather-store';
 
 export function SearchBar() {
   const [query, setQuery] = useState('');
@@ -11,26 +12,31 @@ export function SearchBar() {
   const containerRef = useRef<HTMLDivElement>(null);
   const { setCoords, setCity } = useWeatherStore();
 
-  // Debounce search input
-  useEffect(() => {
-    const timer = setTimeout(() => setDebouncedQuery(query), 300);
-    return () => clearTimeout(timer);
-  }, [query]);
+  const [isPending, startTransition] = useTransition();
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const nextQuery = e.target.value;
+    setQuery(nextQuery);
+    setIsOpen(true);
+    startTransition(() => {
+      setDebouncedQuery(nextQuery);
+    });
+  };
 
   const { data: results, isLoading } = useCitySearch(debouncedQuery);
 
   // Close dropdown when clicking outside
   useEffect(() => {
-    function handleClickOutside(e: MouseEvent) {
+    function handleDocumentClick(e: MouseEvent) {
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
         setIsOpen(false);
       }
     }
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('mousedown', handleDocumentClick);
+    return () => document.removeEventListener('mousedown', handleDocumentClick);
   }, []);
 
-  const handleSelect = async (result: { name: string; lat: number; lon: number; country: string; state?: string }) => {
+  const handleSelect = async (result: GeocodingResultType) => {
     setCoords({ lat: result.lat, lon: result.lon });
     const cityLabel = result.state
       ? `${result.name}, ${result.state}, ${result.country}`
@@ -48,10 +54,7 @@ export function SearchBar() {
           type="text"
           placeholder="Search city..."
           value={query}
-          onChange={(e) => {
-            setQuery(e.target.value);
-            setIsOpen(true);
-          }}
+          onChange={handleInputChange}
           onFocus={() => query.length >= 2 && setIsOpen(true)}
           className="pl-9 h-8 text-xs bg-muted/50"
         />
@@ -59,7 +62,7 @@ export function SearchBar() {
 
       {isOpen && debouncedQuery.length >= 2 && (
         <div className="absolute top-full left-0 right-0 mt-1 bg-popover border border-border shadow-lg z-50 max-h-60 overflow-auto">
-          {isLoading && (
+          {(isLoading || isPending) && (
             <div className="px-3 py-2 text-xs text-muted-foreground">Searching...</div>
           )}
           {results && results.length === 0 && (

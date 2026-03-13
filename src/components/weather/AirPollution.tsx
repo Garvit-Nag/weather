@@ -1,15 +1,15 @@
 import { Wind } from 'lucide-react';
 import { getAqiColor, getAqiLabel } from '@/src/lib/weather-constants';
-import type { AirPollutionProps } from '@/src/types/component-types';
+import type { AirPollutionPropsType } from '@/src/types/component-types';
 
-interface PollutantBarProps {
+interface PollutantBarPropsType {
   label: string;
   value: number;
   unit: string;
   max: number;
 }
 
-function PollutantBar({ label, value, unit, max }: PollutantBarProps) {
+function PollutantBar({ label, value, unit, max }: PollutantBarPropsType) {
   const percentage = Math.min((value / max) * 100, 100);
 
   return (
@@ -28,7 +28,7 @@ function PollutantBar({ label, value, unit, max }: PollutantBarProps) {
   );
 }
 
-export function AirPollution({ data }: AirPollutionProps) {
+export function AirPollution({ data }: AirPollutionPropsType) {
   return (
     <div className="fade-up fade-up-delay-4">
       <h2 className="text-[10px] uppercase tracking-[0.1em] text-muted-foreground mb-2.5 font-medium px-0.5">

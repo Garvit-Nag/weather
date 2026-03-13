@@ -1,9 +1,9 @@
 /* ── Standardized Weather Types ── */
 /* All API responses are translated into these canonical types */
 
-export type ApiSource = 'openweathermap' | 'weatherapi' | 'open-meteo';
+export type ApiSourceType = 'openweathermap' | 'weatherapi' | 'open-meteo';
 
-export interface GeoLocation {
+export interface GeoLocationType {
   lat: number;
   lon: number;
   city: string;
@@ -11,7 +11,7 @@ export interface GeoLocation {
   state?: string;
 }
 
-export interface StandardWeather {
+export interface StandardWeatherType {
   temp: number;           // Celsius
   feelsLike: number;      // Celsius
   tempMin: number;
@@ -30,12 +30,12 @@ export interface StandardWeather {
   uvi?: number;
   dewPoint?: number;
   lastUpdated: string;    // ISO timestamp — when the data was observed
-  apiSource: ApiSource;
+  apiSource: ApiSourceType;
   city: string;
   country: string;
 }
 
-export interface ForecastItem {
+export interface ForecastItemType {
   dt: number;             // unix timestamp
   temp: number;
   tempMin: number;
@@ -51,13 +51,13 @@ export interface ForecastItem {
   pop?: number;           // probability of precipitation (0-1)
 }
 
-export interface StandardForecast {
-  hourly: ForecastItem[];
-  daily: DailyForecastItem[];
-  apiSource: ApiSource;
+export interface StandardForecastType {
+  hourly: ForecastItemType[];
+  daily: DailyForecastItemType[];
+  apiSource: ApiSourceType;
 }
 
-export interface DailyForecastItem {
+export interface DailyForecastItemType {
   dt: number;
   tempMin: number;
   tempMax: number;
@@ -70,7 +70,7 @@ export interface DailyForecastItem {
   sunset?: number;
 }
 
-export interface StandardAirQuality {
+export interface StandardAirQualityType {
   aqi: number;            // 1-5 scale (1=Good, 5=Hazardous)
   aqiLabel: string;
   pm25: number;
@@ -79,18 +79,18 @@ export interface StandardAirQuality {
   no2: number;
   so2: number;
   o3: number;
-  apiSource: ApiSource;
+  apiSource: ApiSourceType;
 }
 
-export interface WeatherApiResponse {
-  current: StandardWeather;
-  forecast: StandardForecast;
-  airQuality: StandardAirQuality | null;
+export interface WeatherApiResponseType {
+  current: StandardWeatherType;
+  forecast: StandardForecastType;
+  airQuality: StandardAirQualityType | null;
 }
 
 /* ── Raw API response types (for translation layer) ── */
 
-export interface OpenWeatherCurrentRaw {
+export interface OpenWeatherCurrentRawType {
   coord: { lon: number; lat: number };
   weather: { id: number; main: string; description: string; icon: string }[];
   main: {
@@ -105,7 +105,7 @@ export interface OpenWeatherCurrentRaw {
   name: string;
 }
 
-export interface OpenWeatherForecastRaw {
+export interface OpenWeatherForecastRawType {
   list: {
     dt: number;
     main: {
@@ -119,7 +119,7 @@ export interface OpenWeatherForecastRaw {
   }[];
 }
 
-export interface OpenWeatherAirPollutionRaw {
+export interface OpenWeatherAirPollutionRawType {
   list: {
     main: { aqi: number };
     components: {
@@ -129,7 +129,7 @@ export interface OpenWeatherAirPollutionRaw {
   }[];
 }
 
-export interface WeatherApiRaw {
+export interface WeatherApiRawType {
   location: {
     name: string; country: string; lat: number; lon: number;
     localtime_epoch: number; localtime: string;
@@ -166,7 +166,7 @@ export interface WeatherApiRaw {
   };
 }
 
-export interface OpenMeteoCurrentRaw {
+export interface OpenMeteoCurrentRawType {
   current: {
     time: string;
     temperature_2m: number;
@@ -203,7 +203,7 @@ export interface OpenMeteoCurrentRaw {
   };
 }
 
-export interface OpenMeteoAirQualityRaw {
+export interface OpenMeteoAirQualityRawType {
   current: {
     pm2_5: number;
     pm10: number;
@@ -216,7 +216,7 @@ export interface OpenMeteoAirQualityRaw {
   };
 }
 
-export interface GeocodingResult {
+export interface GeocodingResultType {
   name: string;
   lat: number;
   lon: number;

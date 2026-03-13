@@ -1,75 +1,22 @@
-# React + TypeScript + Vite
+# Weather
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A minimal, precise weather application built with React, Vite, and Zustand.
 
-Currently, two official plugins are available:
+## Core Features
+- **Multi-Provider Fallback**: Orchestrates seamlessly between OpenWeatherMap, WeatherAPI, and Open-Meteo to guarantee data freshness and reliable uptime.
+- **Accurate Geocoding**: High-precision rapid city search with multiple backend support.
+- **Modern React Elements**: Leverages React 19 `useTransition` and micro-tasks for unblocked, responsive UI interactions.
+- **Strict TypeScript Setup**: Engineered with strict typing, consistent naming (Type suffix), and modular adapter patterns.
+- **Preferences**: Complete theme (Dark/Light) and unit (Metric/Imperial) persistence.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Required API Keys
+To run the project with all features, configure the following keys in your `.env` file:
+- `VITE_OPENWEATHER_API_KEY`
+- `VITE_WEATHERAPI_KEY`
+*(Note: Open-Meteo is utilized as a reliable, keyless fallback mechanism)*
 
-## React Compiler
-
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Setup & Scripts
+1. `npm install`
+2. `npm run dev` - Start development server
+3. `npm run build` - Compile and build for production
+4. `npm run lint` - Run ESLint verification

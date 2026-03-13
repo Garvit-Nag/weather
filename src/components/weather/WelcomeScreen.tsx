@@ -1,13 +1,13 @@
 import { MapPin } from 'lucide-react';
 import { Button } from '@/src/components/ui/button';
 
-interface WelcomeScreenProps {
-  onRequestLocation: () => void;
-  loading: boolean;
+interface WelcomeScreenPropsType {
+  handleRequestLocation: () => void;
+  isLoading: boolean;
   error?: string | null;
 }
 
-export function WelcomeScreen({ onRequestLocation, loading, error }: WelcomeScreenProps) {
+export function WelcomeScreen({ handleRequestLocation, isLoading, error }: WelcomeScreenPropsType) {
   return (
     <div className="flex flex-col items-center justify-center min-h-[65vh] text-center px-4">
       <div className="space-y-5 max-w-sm fade-up">
@@ -32,13 +32,13 @@ export function WelcomeScreen({ onRequestLocation, loading, error }: WelcomeScre
         )}
 
         <Button
-          onClick={onRequestLocation}
-          disabled={loading}
+          onClick={handleRequestLocation}
+          disabled={isLoading}
           variant="default"
           className="gap-2 w-full sm:w-auto"
         >
           <MapPin className="h-3.5 w-3.5" />
-          {loading ? 'Getting location...' : 'Use My Location'}
+          {isLoading ? 'Getting location...' : 'Use My Location'}
         </Button>
 
         <p className="text-[10px] text-muted-foreground/40 tracking-wide">

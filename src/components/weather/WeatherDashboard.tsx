@@ -5,9 +5,9 @@ import { AirPollution } from './AirPollution';
 import { LoadingSkeleton } from './LoadingSkeleton';
 import { ErrorScreen } from './ErrorScreen';
 import { ApiKeyMissing } from './ApiKeyMissing';
-import type { WeatherDashboardProps } from '@/src/types/component-types';
+import type { WeatherDashboardPropsType } from '@/src/types/component-types';
 
-export function WeatherDashboard({ lat, lon }: WeatherDashboardProps) {
+export function WeatherDashboard({ lat, lon }: WeatherDashboardPropsType) {
   const { data, isLoading, error, refetch } = useWeather(lat, lon);
 
   if (isLoading) {

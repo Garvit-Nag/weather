@@ -1,6 +1,6 @@
 import { Sun, Moon } from 'lucide-react';
 import { Button } from '@/src/components/ui/button';
-import { useWeatherStore } from '@/src/store/weatherStore';
+import { useWeatherStore } from '@/src/store/weather-store';
 
 export function ThemeToggle() {
   const { theme, toggleTheme } = useWeatherStore();

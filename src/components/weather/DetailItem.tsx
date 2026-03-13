@@ -1,6 +1,6 @@
-import type { DetailItemProps } from '@/src/types/component-types';
+import type { DetailItemPropsType } from '@/src/types/component-types';
 
-export function DetailItem({ icon, label, value }: DetailItemProps) {
+export function DetailItem({ icon, label, value }: DetailItemPropsType) {
   return (
     <div className="flex items-center gap-2.5 p-3 sm:p-3.5 bg-card group transition-colors hover:bg-accent/50">
       <div className="text-muted-foreground/60 group-hover:text-muted-foreground transition-colors">
